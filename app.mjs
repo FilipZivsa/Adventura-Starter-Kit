@@ -9,7 +9,7 @@
 // ------------------------------------------------------------
 
 import { startConsole, print, clear, onInput } from "./lib/console/console.mjs";
-import{ handleCommand } from "./commands/hello.command.js";
+import{ handleCommand } from "./commands/commandHandler.mjs";
 
 // Draw the console into the element with id="console" (look in index.html).
 startConsole("#console");
