@@ -1,29 +1,16 @@
-// app.mjs
-// ------------------------------------------------------------
-//
-// The console library gives you 4 functions:
-//   startConsole(selector) - draw the console and the keyboard
-//   print(text)            - write one line to the console
-//   clear()                - remove all lines from the console
-//   onInput(callback)      - run "callback" each time the player presses Enter
-// ------------------------------------------------------------
+import { startConsole, print, onInput } from "./lib/console/console.mjs";
+import { handleCommand } from "./commands/commandHandler.mjs";
+import { lookCommand } from "./commands/look.command.js";
 
-import { startConsole, print, clear, onInput } from "./lib/console/console.mjs";
-import{ handleCommand } from "./commands/commandHandler.mjs";
-
-// Draw the console into the element with id="console" (look in index.html).
 startConsole("#console");
 
+// FP-01: Úvod hry
+print("==========================================");
+print("          BOHEMIAN THRONES (1186)         ");
+print("==========================================");
+print("Píše se rok 1186. Jako král Aegon I. z Boleslavi usiluješ o sjednocení království Bohemia s Moravia a Silesia.");
+print("Začínáš v Praze. Pro seznam všech příkazů napiš 'napoveda'.");
+print("");
 
-// ------------------------------------------------------------
-// INPUT: this function runs each time the player presses Enter.
-// "text" is what the player typed.
-// ------------------------------------------------------------
-
-
-
-// Tell the console to call handleCommand() when the player presses Enter.
+lookCommand();
 onInput(handleCommand);
-
-
-
