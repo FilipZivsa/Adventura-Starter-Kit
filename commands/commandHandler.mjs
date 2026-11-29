@@ -31,6 +31,10 @@ import { print } from "../lib/console/console.mjs";
 import { statusCommand } from "./status.command.js";
 import { lookCommand } from "./look.command.js";
 import { goCommand } from "./go.command.js";
+import { takeCommand } from "./take.command.js";
+import { dropCommand } from "./drop.command.js";
+import { inventoryCommand } from "./inventory.command.js";
+import { useCommand } from "./use.command.js";
 
 export const commands = {
     napoveda: {
@@ -53,6 +57,22 @@ export const commands = {
     jdi: {
         description: "Přesune hrdinu do sousedního města (např. 'jdi olomouc').",
         execute: goCommand
+    },
+    seber: {
+        description: "Sebere věc z aktuálního místa do batohu (např. 'seber meč').",
+        execute: takeCommand
+    },
+    poloz: {
+        description: "Odloží věc z batohu na aktuálním místě (např. 'poloz meč').",
+        execute: dropCommand
+    },
+    batoh: {
+        description: "Vypíše všechny věci, které neseš v batohu.",
+        execute: inventoryCommand
+    },
+    pouzij: {
+        description: "Použije věc z batohu (např. 'pouzij léčivé byliny').",
+        execute: useCommand
     }
 };
 
@@ -62,7 +82,7 @@ export function handleCommand(text) {
 
     const parts = cleanText.split(/\s+/);
     const commandName = parts[0];
-    const args = parts.slice(1); // Všechna slova za názvem příkazu
+    const args = parts.slice(1);
 
     const cmd = commands[commandName];
     if (cmd) {

@@ -4,7 +4,6 @@ import { world } from "../game/world.js";
 import { lookCommand } from "./look.command.js";
 
 export function goCommand(args) {
-    // args[0] je druhé slovo zadané hráčem (např. u "jdi olomouc" je args[0] === "olomouc")
     const destination = args[0];
 
     if (!destination) {
@@ -23,6 +22,10 @@ export function goCommand(args) {
     gameState.currentLocation = exit.target;
     gameState.hero.daysElapsed += exit.travelTime;
 
-    print(`Vydal ses na cestu. Přesun trval ${exit.travelTime} dny.`);
+    // FP-06: Nebezpečí na cestách ubere zdraví, ale neklesne pod 0
+    const travelDamage = exit.travelTime * 5;
+    gameState.hero.health = Math.max(0, gameState.hero.health - travelDamage);
+
+    print(`Vydal ses na cestu. Přesun trval ${exit.travelTime} dny a vyčerpal tě (-${travelDamage} zdraví).`);
     lookCommand();
 }
