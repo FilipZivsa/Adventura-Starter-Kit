@@ -4,7 +4,7 @@ export const world = {
         description: "Královské sídlo nad Vltavou. Na nádvoří Pražského hradu čekají poslové na tvé rozkazy.",
         exits: {
             olomouc: { target: "olomouc", travelTime: 2 },
-            lipa: { target: "lipa", travelTime: 2 }
+            lipa: { target: "lipa", travelTime: 8 }
         },
         items: ["královská pečeť", "Royal Sword"]
     },
@@ -29,7 +29,7 @@ export const world = {
         name: "Lipa",
         description: "Důležité hradiště na severu Bohemia.",
         exits: {
-            praha: { target: "praha", travelTime: 3 }
+            praha: { target: "praha", travelTime: 8 }
         },
         items: ["pražský groš"]
     }

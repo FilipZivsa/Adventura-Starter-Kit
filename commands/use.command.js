@@ -25,13 +25,13 @@ export function useCommand(args) {
         gameState.inventory.splice(index, 1); // Spotřebují se (jedno použití)
         print(`Použil jsi léčivé byliny. Zdraví: ${gameState.hero.health}/${gameState.hero.maxHealth}.`);
     } else if (item === "Royal Sword") {
-        gameState.hero.militaryPower += 15;
+        gameState.hero.prowess += 15;
         gameState.inventory.splice(index, 1);
-        print(`You sheathed the royal sword. Your military strength rose to ${gameState.hero.militaryPower}!`);
+        print(`You sheathed the royal sword. Your military strength rose to ${gameState.hero.prowess}!`);
     }else if (item=== "Silesian Shield") {
-        gameState.hero.militaryPower +=10;
+        gameState.hero.prowess +=10;
         gameState.inventory.splice(index, 1);
-        print(`Your shield is ready to hold your line my king!. Your military strength rose to  ${gameState.hero.militaryPower}!`); 
+        print(`Your shield is ready to hold your line my king!. Your military strength rose to  ${gameState.hero.prowess}!`); 
     }else {
         print(`Věc "${item}" teď nejde přímo použít.`);
     }

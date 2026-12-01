@@ -4,7 +4,7 @@ export const gameState = {
         title: "King of Bohemia, Head of House Boleslav, Lord of Prague",
         health: 100,
         maxHealth: 100,
-        militaryPower: 50,
+        prowess: 50,
         daysElapsed: 0
     },
     currentLocation: "praha",
