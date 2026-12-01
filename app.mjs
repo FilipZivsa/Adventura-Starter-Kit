@@ -4,7 +4,7 @@ import { lookCommand } from "./commands/look.command.js";
 
 startConsole("#console");
 
-// FP-01: Úvod hry
+
 print("==========================================");
 print("          BOHEMIAN THRONES (1186)         ");
 print("==========================================");
