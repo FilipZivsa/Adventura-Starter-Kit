@@ -5,7 +5,7 @@ import { world } from "../game/world.js";
 export function takeCommand(args) {
     const itemName = args.join(" ");
     if (!itemName) {
-        print("Musíš napsat, co chceš sebrat (např. 'seber meč').");
+        print("Musíš napsat, co chceš sebrat (např. 'seber Royal Sword').");
         return;
     }
 
@@ -13,7 +13,7 @@ export function takeCommand(args) {
     const index = place.items.findIndex(item => item.toLowerCase() === itemName);
 
     if (index === -1) {
-        print(`Věc "${itemName}" tady neleží.`);
+        print(`Thing "${itemName}" doesn't lie here.`);
         return;
     }
 

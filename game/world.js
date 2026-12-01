@@ -6,7 +6,7 @@ export const world = {
             olomouc: { target: "olomouc", travelTime: 2 },
             lipa: { target: "lipa", travelTime: 2 }
         },
-        items: ["královská pečeť", "meč"]
+        items: ["královská pečeť", "Royal Sword"]
     },
     olomouc: {
         name: "Olomouc",
@@ -23,7 +23,7 @@ export const world = {
         exits: {
             olomouc: { target: "olomouc", travelTime: 3 }
         },
-        items: ["štít"]
+        items: ["Silesian Shield"]
     },
     lipa: {
         name: "Lipa",
