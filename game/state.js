@@ -8,5 +8,6 @@ export const gameState = {
         daysElapsed: 0
     },
     currentLocation: "praha",
-    inventory: []
+    inventory: [],
+    isGameOver: false
 };

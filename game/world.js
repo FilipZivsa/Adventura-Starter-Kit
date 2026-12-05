@@ -13,7 +13,12 @@ export const world = {
         description: "Významné moravské hradiště na křižovatce obchodních a vojenských stezek.",
         exits: {
             praha: { target: "praha", travelTime: 2 },
-            wroclaw: { target: "wroclaw", travelTime: 3 }
+           wroclaw: {
+                target: "wroclaw",
+                travelTime: 3,
+                requiredItem: "královská pečeť",
+                blockedMessage: "Stráže na slezské hranici tě nevpustí dál – chybí ti královská pečeť z Prahy!"
+            }
         },
         items: ["léčivé byliny"]
     },

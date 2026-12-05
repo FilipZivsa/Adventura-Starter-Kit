@@ -1,32 +1,4 @@
-/* import { print } from "../lib/console/console.mjs";
-import { handleHelloCommand } from "./hello.command.js";
 
-const commands = { 
-    "hello": handleHelloCommand
-};
-
-export function handleCommand(text) {
-    // 1. Očistíme mezery na krajích a převedeme na malá písmena
-    let cleanText = text.trim().toLowerCase();
-    if (cleanText === "") return;
-
-    // 2. Rozdělíme vstup podle mezer na pole slov
-    let array = cleanText.split(" ");
-    let commandText = array[0]; // první slovo je název příkazu
-
-    // 3. Najdeme funkci v objektu commands
-    let cmd = commands[commandText];
-
-    // 4. Pokud příkaz existuje, spustíme ho; jinak vypíšeme chybu
-    if (cmd) {
-        cmd(array);
-    } else {
-        print(`Neznámý příkaz: "${commandText}"`);
-    } 
-        shift alt A
-        
-}
-        */
 import { print } from "../lib/console/console.mjs";
 import { statusCommand } from "./status.command.js";
 import { lookCommand } from "./look.command.js";
@@ -35,6 +7,8 @@ import { takeCommand } from "./take.command.js";
 import { dropCommand } from "./drop.command.js";
 import { inventoryCommand } from "./inventory.command.js";
 import { useCommand } from "./use.command.js";
+import { duelCommand } from "./duel.command.js";
+import { gameState } from "../game/state.js";
 
 export const commands = {
     napoveda: {
@@ -73,10 +47,19 @@ export const commands = {
     pouzij: {
         description: "Použije věc z batohu (např. 'pouzij léčivé byliny').",
         execute: useCommand
+   },
+    duel: {
+        description: "Zaútočí na nepřítele v aktuálním místě.",
+        execute: duelCommand
     }
 };
 
 export function handleCommand(text) {
+    if (gameState.isGameOver) {
+        print("Hra již skončila. Obnov stránku (F5), pokud chceš hrát znovu.");
+        return;
+    }
+
     const cleanText = text.trim().toLowerCase();
     if (cleanText === "") return;
 
