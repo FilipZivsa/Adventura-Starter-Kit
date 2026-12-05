@@ -11,3 +11,6 @@ export const gameState = {
     inventory: [],
     isGameOver: false
 };
+
+
+//nefunguje smrt hrace
